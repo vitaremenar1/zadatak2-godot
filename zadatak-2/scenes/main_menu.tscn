@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bqd84cfvl3s4s"]
+
+[ext_resource type="Script" uid="uid://m5030vjl1h3m" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Theme" uid="uid://dr8es5lu5fp8k" path="res://ui/theme.tres" id="2_ekxnf"]
+[ext_resource type="FontFile" uid="uid://tqdsv3vm5mn8" path="res://ui/PixelOperator8.ttf" id="3_bqqt6"]
+
+[node name="MainMenu" type="Control" unique_id=392022702]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=575505740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.18039216, 0.34117648, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1779329222]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center" unique_id=1209185243]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Box" unique_id=461591422]
+layout_mode = 2
+theme = ExtResource("2_ekxnf")
+theme_type_variation = &"TitleLabel"
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "Sakupljač voća"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Center/Box" unique_id=768565285]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "Skupi svo voće prije isteka vremena.
+Čuvaj se neprijatelja."
+horizontal_alignment = 1
+
+[node name="Keys" type="Label" parent="Center/Box" unique_id=1172418049]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "A/D ili strelice za kretanje
+Razmak, W ili strelica gore za skok
+Esc za pauzu"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Center/Box" unique_id=1666671528]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "Igraj"
+
+[node name="QuitButton" type="Button" parent="Center/Box" unique_id=12280487]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bqqt6")
+text = "Izlaz"

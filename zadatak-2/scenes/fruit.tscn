@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://byj2tak8y6p7y"]
+
+[ext_resource type="Texture2D" uid="uid://bbyn7l0vd57st" path="res://assets/fruit.png" id="1_lfepc"]
+[ext_resource type="Script" uid="uid://b0880cqi2cui1" path="res://scripts/fruit.gd" id="1_yvtr8"]
+[ext_resource type="AudioStream" path="res://assets/collect.wav" id="3_t2alg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wx43i"]
+radius = 5.0990195
+
+[sub_resource type="Animation" id="Animation_yvtr8"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_t2alg"]
+resource_name = "bob"
+length = 1.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -2), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_64keg"]
+resource_name = "collect"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8d2he"]
+_data = {
+&"RESET": SubResource("Animation_yvtr8"),
+&"bob": SubResource("Animation_t2alg"),
+&"collect": SubResource("Animation_64keg")
+}
+
+[node name="Fruit" type="Area2D" unique_id=837554710 groups=["fruits"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_yvtr8")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1775954172]
+texture = ExtResource("1_lfepc")
+hframes = 4
+vframes = 4
+frame = 8
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=91783338]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_wx43i")
+
+[node name="Animation" type="AnimationPlayer" parent="." unique_id=1934069336]
+libraries/ = SubResource("AnimationLibrary_8d2he")
+
+[node name="CollectSound" type="AudioStreamPlayer" parent="." unique_id=172239987]
+process_mode = 3
+stream = ExtResource("3_t2alg")
+bus = &"SFX"

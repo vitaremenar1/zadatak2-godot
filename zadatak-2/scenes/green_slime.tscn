@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://b2i5evhw1rfan"]
+
+[ext_resource type="Texture2D" uid="uid://dcytfo1etfygb" path="res://assets/slime_green.png" id="1_bln8p"]
+[ext_resource type="Script" uid="uid://b8rifu0dn5pcg" path="res://scripts/green_slime.gd" id="1_tuic5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuic5"]
+atlas = ExtResource("1_bln8p")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pvn7"]
+atlas = ExtResource("1_bln8p")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q1e0"]
+atlas = ExtResource("1_bln8p")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boo2g"]
+atlas = ExtResource("1_bln8p")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq38r"]
+atlas = ExtResource("1_bln8p")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io87k"]
+atlas = ExtResource("1_bln8p")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q1p6"]
+atlas = ExtResource("1_bln8p")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wx43i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuic5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pvn7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q1e0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boo2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq38r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_io87k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q1p6")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_34v1k"]
+size = Vector2(10, 10)
+
+[node name="GreenSlime" type="Area2D" unique_id=274471156 groups=["slimes"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_tuic5")
+speed = 90.0
+patrol_distance = 100.0
+
+[node name="Animation" type="AnimatedSprite2D" parent="." unique_id=1960933909]
+sprite_frames = SubResource("SpriteFrames_wx43i")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.86639935
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1591264039]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_34v1k")

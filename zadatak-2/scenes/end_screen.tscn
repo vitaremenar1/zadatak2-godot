@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dnxgk8gwjk5u0"]
+
+[ext_resource type="Script" uid="uid://dtqvhm0vhkmhu" path="res://scripts/end_screen.gd" id="1_kq7ac"]
+[ext_resource type="FontFile" uid="uid://tqdsv3vm5mn8" path="res://ui/PixelOperator8.ttf" id="2_6e1uj"]
+
+[node name="EndScreen" type="CanvasLayer" unique_id=1410471562]
+process_mode = 3
+layer = 10
+script = ExtResource("1_kq7ac")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1453311900]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.18039216, 0.34117648, 0.65882355)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=774594591]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1314299639]
+layout_mode = 2
+
+[node name="Box" type="VBoxContainer" parent="Center/Panel" unique_id=16268101]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/Panel/Box" unique_id=1587504187]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_6e1uj")
+text = "Kraj igre"
+horizontal_alignment = 1
+
+[node name="Result" type="Label" parent="Center/Panel/Box" unique_id=553693547]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_6e1uj")
+text = "Bodovi: 0"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Box" unique_id=942925033]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RetryButton" type="Button" parent="Center/Panel/Box/Buttons" unique_id=1375328225]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_6e1uj")
+text = "Igraj ponovno"
+
+[node name="MenuButton" type="Button" parent="Center/Panel/Box/Buttons" unique_id=1531146773]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_6e1uj")
+text = "Glavni izbornik"

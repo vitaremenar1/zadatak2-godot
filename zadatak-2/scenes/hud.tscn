@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dxk63ksdyplmk"]
+
+[ext_resource type="Script" uid="uid://1b0skbmbnyel" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="FontFile" uid="uid://tqdsv3vm5mn8" path="res://ui/PixelOperator8.ttf" id="2_oo0fn"]
+
+[node name="HUD" type="CanvasLayer" unique_id=329563941]
+layer = 2
+script = ExtResource("1_ahhtf")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=779200043]
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin" unique_id=533398541]
+theme_override_constants/separation = 12
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="ScoreLabel" type="Label" parent="Margin/Row" unique_id=474969576]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_oo0fn")
+text = "Bodovi: 0"
+
+[node name="FruitsLabel" type="Label" parent="Margin/Row" unique_id=2109286862]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_oo0fn")
+text = "Voće: 0"
+
+[node name="Spacer" type="Control" parent="Margin/Row" unique_id=989515980]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TimeLabel" type="Label" parent="Margin/Row" unique_id=1273666206]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_oo0fn")
+text = "60 s"
+
+[node name="TimeBar" type="ProgressBar" parent="Margin/Row" unique_id=1880724220]
+custom_minimum_size = Vector2(120, 12)
+show_percentage = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_oo0fn")
